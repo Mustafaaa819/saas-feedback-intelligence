@@ -1,0 +1,354 @@
+[
+    {
+        "category": "Bug",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "App crashes during file upload",
+        "summary": "User experiencing consistent application crashes when attempting to upload files, blocking core functionality",
+        "user_id": "1"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Positive",
+        "churn_risk": "Low",
+        "key_issue": "Dark mode option requested",
+        "summary": "User is requesting the addition of a dark mode feature to the product interface",
+        "user_id": "2"
+    },
+    {
+        "category": "Pricing",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Pricing not affordable for startups",
+        "summary": "User finds the current pricing structure too expensive for small startup budgets, indicating potential barrier to adoption or retention for this customer segment.",
+        "user_id": "3"
+    },
+    {
+        "category": "Support",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Unresponsive support team",
+        "summary": "Customer is experiencing lack of response from support via email, indicating poor customer service communication that could lead to churn.",
+        "user_id": "4"
+    },
+    {
+        "category": "Bug",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "App crashes during file upload",
+        "summary": "Critical bug preventing users from uploading files, causing app crashes. This blocks core functionality and requires immediate attention.",
+        "user_id": "1"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Positive",
+        "churn_risk": "Low",
+        "key_issue": "Dark mode not available",
+        "summary": "User is requesting the addition of a dark mode feature to the product",
+        "user_id": "2"
+    },
+    {
+        "category": "Pricing",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Pricing not affordable for startups",
+        "summary": "User finds the current pricing structure too expensive for small startup budgets, indicating potential barrier to adoption or retention for this customer segment.",
+        "user_id": "3"
+    },
+    {
+        "category": "Support",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Unresponsive support team",
+        "summary": "Customer is experiencing lack of response from support via email, indicating poor customer service communication that could lead to churn.",
+        "user_id": "4"
+    },
+    {
+        "category": "Other",
+        "sentiment": "Positive",
+        "churn_risk": "Low",
+        "key_issue": "General satisfaction",
+        "summary": "User expresses high satisfaction with the app, highlighting time-saving benefits",
+        "user_id": "5"
+    },
+    {
+        "category": "Other",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "User intends to switch platforms",
+        "summary": "User expresses strong dissatisfaction with the product and explicitly states intention to leave for another platform. No specific issue mentioned, requiring follow-up to identify root cause.",
+        "user_id": "6"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Neutral",
+        "churn_risk": "Low",
+        "key_issue": "AI response analysis accuracy",
+        "summary": "User requests improvement in the AI's ability to accurately analyze responses within the application.",
+        "user_id": "7"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Neutral",
+        "churn_risk": "Low",
+        "key_issue": "Lack of flexibility",
+        "summary": "User requests more flexible options or customization capabilities in the application, though specific areas are not detailed.",
+        "user_id": "8"
+    },
+    {
+        "category": "Bug",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "App crashes during file upload",
+        "summary": "Critical bug preventing users from uploading files, causing app crashes. This blocks core functionality and requires immediate attention.",
+        "user_id": "1"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Positive",
+        "churn_risk": "Low",
+        "key_issue": "Dark mode not available",
+        "summary": "User is requesting the addition of a dark mode feature to the product",
+        "user_id": "2"
+    },
+    {
+        "category": "Pricing",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Pricing not suitable for startups",
+        "summary": "User finds the current pricing structure too expensive for small startup budgets, indicating potential barrier to adoption or retention for this customer segment.",
+        "user_id": "3"
+    },
+    {
+        "category": "Support",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Unresponsive support team",
+        "summary": "Customer is experiencing lack of response from support via email, indicating poor customer service communication that could lead to churn.",
+        "user_id": "4"
+    },
+    {
+        "category": "Other",
+        "sentiment": "Positive",
+        "churn_risk": "Low",
+        "key_issue": "General satisfaction with time-saving benefits",
+        "summary": "User expresses high satisfaction with the app, highlighting its efficiency and time-saving capabilities. No issues or concerns raised.",
+        "user_id": "5"
+    },
+    {
+        "category": "Other",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "User planning to switch platforms",
+        "summary": "User expresses strong dissatisfaction with the product and explicitly states intention to leave for another platform. No specific issue mentioned, requiring follow-up to identify root cause.",
+        "user_id": "6"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Neutral",
+        "churn_risk": "Low",
+        "key_issue": "AI response analysis accuracy",
+        "summary": "User requests improvement in the AI's ability to accurately analyze responses within the application.",
+        "user_id": "7"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Neutral",
+        "churn_risk": "Low",
+        "key_issue": "Lack of flexibility",
+        "summary": "User requests more flexible options or customization capabilities in the application, though specific areas are not detailed.",
+        "user_id": "8"
+    },
+    {
+        "category": "Bug",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "App crashes during file upload",
+        "summary": "Critical bug preventing user from uploading files, causing complete app failure. This blocks core functionality and requires immediate attention.",
+        "user_id": "1"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Positive",
+        "churn_risk": "Low",
+        "key_issue": "Dark mode not available",
+        "summary": "User is requesting the addition of a dark mode theme option for the interface",
+        "user_id": "2"
+    },
+    {
+        "category": "Pricing",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Pricing not suitable for startups",
+        "summary": "User finds the current pricing structure too expensive for small startup budgets, indicating potential barrier to adoption or retention for this customer segment.",
+        "user_id": "3"
+    },
+    {
+        "category": "Support",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Unresponsive support team",
+        "summary": "Customer is experiencing lack of response from support via email, indicating poor customer service communication that could lead to churn.",
+        "user_id": "4"
+    },
+    {
+        "category": "Other",
+        "sentiment": "Positive",
+        "churn_risk": "Low",
+        "key_issue": "General satisfaction",
+        "summary": "User expresses high satisfaction with the app, highlighting time-saving benefits",
+        "user_id": "5"
+    },
+    {
+        "category": "Other",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "User intends to switch platforms",
+        "summary": "User expresses strong dissatisfaction with the product and explicitly states intention to leave for another platform. No specific issue mentioned, requiring follow-up to identify root cause.",
+        "user_id": "6"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Neutral",
+        "churn_risk": "Low",
+        "key_issue": "AI response analysis accuracy",
+        "summary": "User requests improvement in the AI's ability to accurately analyze responses within the application",
+        "user_id": "7"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Neutral",
+        "churn_risk": "Low",
+        "key_issue": "Need more flexibility options",
+        "summary": "User requests additional flexibility in the application but provides no specific details about what features or areas need improvement.",
+        "user_id": "8"
+    },
+    {
+        "category": "Bug",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "App crashes during file upload",
+        "summary": "Critical bug preventing users from uploading files, causing app crashes. This blocks core functionality and requires immediate attention.",
+        "user_id": "1"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Positive",
+        "churn_risk": "Low",
+        "key_issue": "Dark mode option requested",
+        "summary": "User is requesting the addition of a dark mode feature to the product interface",
+        "user_id": "2"
+    },
+    {
+        "category": "Pricing",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Pricing not suitable for startups",
+        "summary": "User finds the current pricing structure prohibitively expensive for small startup businesses, indicating potential barrier to adoption or retention.",
+        "user_id": "3"
+    },
+    {
+        "category": "Support",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Unresponsive support team",
+        "summary": "Customer is experiencing lack of response from support via email, indicating poor customer service communication that could lead to churn.",
+        "user_id": "4"
+    },
+    {
+        "category": "Other",
+        "sentiment": "Positive",
+        "churn_risk": "Low",
+        "key_issue": "General satisfaction with time-saving benefits",
+        "summary": "User expresses high satisfaction with the app, highlighting its efficiency and time-saving capabilities. No issues or concerns raised.",
+        "user_id": "5"
+    },
+    {
+        "category": "Other",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "User intends to switch platforms",
+        "summary": "User expresses strong dissatisfaction with the product and explicitly states intention to leave for another platform. No specific issue mentioned, requiring follow-up to identify root cause.",
+        "user_id": "6"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Neutral",
+        "churn_risk": "Low",
+        "key_issue": "AI response analysis accuracy",
+        "summary": "User requests improvement in the AI's ability to accurately analyze responses within the application.",
+        "user_id": "7"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Neutral",
+        "churn_risk": "Low",
+        "key_issue": "Lack of flexibility",
+        "summary": "User requests more flexible options or customization capabilities in the application, though specific areas are not detailed.",
+        "user_id": "8"
+    },
+    {
+        "category": "Bug",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "App crashes during file upload",
+        "summary": "Critical bug preventing users from uploading files, causing app crashes. This blocks core functionality and requires immediate attention.",
+        "user_id": "1"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Positive",
+        "churn_risk": "Low",
+        "key_issue": "Dark mode option requested",
+        "summary": "User is requesting the addition of a dark mode feature to the product interface",
+        "user_id": "2"
+    },
+    {
+        "category": "Pricing",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Pricing not affordable for startups",
+        "summary": "User finds the current pricing structure too expensive for small startup budgets, indicating potential barrier to adoption or retention for this customer segment.",
+        "user_id": "3"
+    },
+    {
+        "category": "Support",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "Unresponsive support team",
+        "summary": "Customer is experiencing lack of response from support via email, indicating poor customer service communication that could lead to churn.",
+        "user_id": "4"
+    },
+    {
+        "category": "Other",
+        "sentiment": "Positive",
+        "churn_risk": "Low",
+        "key_issue": "General satisfaction with time-saving benefits",
+        "summary": "User expresses high satisfaction with the app, highlighting its efficiency and time-saving capabilities. No issues or concerns raised.",
+        "user_id": "5"
+    },
+    {
+        "category": "Other",
+        "sentiment": "Negative",
+        "churn_risk": "High",
+        "key_issue": "User intends to switch platforms",
+        "summary": "User expresses strong dissatisfaction with the product and explicitly states intention to leave for another platform. No specific issue mentioned, requiring follow-up to identify root cause.",
+        "user_id": "6"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Neutral",
+        "churn_risk": "Low",
+        "key_issue": "AI response analysis accuracy",
+        "summary": "User requests improvement in the AI's ability to accurately analyze responses within the application.",
+        "user_id": "7"
+    },
+    {
+        "category": "Feature Request",
+        "sentiment": "Neutral",
+        "churn_risk": "Low",
+        "key_issue": "Need more flexibility options",
+        "summary": "User requests additional flexibility in the application but provides no specific details about what features or areas need improvement.",
+        "user_id": "8"
+    }
+]
