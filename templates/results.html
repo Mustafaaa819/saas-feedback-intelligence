@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results — Feedback Intelligence</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:     #0A0F1E;
+            --card:   rgba(17, 25, 41, 0.80);
+            --border: rgba(255, 255, 255, 0.06);
+            --indigo: #6C63FF;
+            --cyan:   #00D4FF;
+            --green:  #00E676;
+            --red:    #FF4B6E;
+            --amber:  #FFB800;
+            --text:   #EEF2FF;
+            --muted:  #A0AEC0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 44px 24px 60px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 75% 55% at 10% 10%, rgba(108,99,255,0.11) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 90% 90%, rgba(0,212,255,0.08) 0%, transparent 60%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ─── Fade-in on load ────────────────────────────── */
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 1120px;
+            margin: 0 auto;
+            animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── Top Bar ────────────────────────────────────── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 44px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .topbar h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--indigo), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(108,99,255,0.08);
+            border: 1px solid rgba(108,99,255,0.22);
+            border-radius: 10px;
+            color: #A89FFF;
+            text-decoration: none;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .back-btn:hover {
+            background: rgba(108,99,255,0.16);
+            border-color: var(--indigo);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(108,99,255,0.22);
+        }
+
+        /* ─── Stats Grid ─────────────────────────────────── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px 20px 22px;
+            text-align: center;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .stat-card:hover { transform: translateY(-3px); }
+
+        .stat-icon {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        /* Variant colours */
+        .stat-total  { border-color: rgba(108,99,255,0.18); }
+        .stat-total  .stat-value { color: var(--indigo); }
+        .stat-total:hover { box-shadow: 0 0 32px rgba(108,99,255,0.13); }
+
+        .stat-positive { border-color: rgba(0,230,118,0.18); }
+        .stat-positive .stat-value { color: var(--green); }
+        .stat-positive:hover { box-shadow: 0 0 32px rgba(0,230,118,0.12); }
+
+        .stat-negative { border-color: rgba(255,75,110,0.18); }
+        .stat-negative .stat-value { color: var(--red); }
+        .stat-negative:hover { box-shadow: 0 0 32px rgba(255,75,110,0.12); }
+
+        .stat-churn { border-color: rgba(255,184,0,0.18); }
+        .stat-churn .stat-value { color: var(--amber); }
+        .stat-churn:hover { box-shadow: 0 0 32px rgba(255,184,0,0.12); }
+
+        /* Pulse red when churn > 30% */
+        @keyframes pulseRed {
+            0%,100% {
+                box-shadow: 0 0 14px rgba(255,75,110,0.14);
+                border-color: rgba(255,75,110,0.3);
+            }
+            50% {
+                box-shadow: 0 0 38px rgba(255,75,110,0.38);
+                border-color: rgba(255,75,110,0.65);
+            }
+        }
+
+        .stat-churn.pulse-danger {
+            animation: pulseRed 2.2s ease-in-out infinite;
+        }
+
+        /* ─── Section title ──────────────────────────────── */
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0;
+        }
+
+        /* ─── High Churn Section ─────────────────────────── */
+        .churn-section { margin-bottom: 36px; }
+
+        .churn-head {
+            background: rgba(255,75,110,0.05);
+            border: 1px solid rgba(255,75,110,0.2);
+            border-bottom: none;
+            border-radius: 18px 18px 0 0;
+            padding: 16px 24px;
+        }
+
+        .churn-head .section-title { color: var(--red); }
+
+        .churn-body {
+            background: rgba(255,75,110,0.025);
+            border: 1px solid rgba(255,75,110,0.14);
+            border-top: none;
+            border-radius: 0 0 18px 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .churn-card {
+            background: rgba(15, 22, 38, 0.85);
+            border: 1px solid rgba(255,75,110,0.11);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: border-color 0.2s ease;
+        }
+
+        .churn-card:hover {
+            border-color: rgba(255,75,110,0.28);
+        }
+
+        .churn-uid {
+            flex-shrink: 0;
+            background: rgba(255,75,110,0.1);
+            border: 1px solid rgba(255,75,110,0.22);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--red);
+            white-space: nowrap;
+        }
+
+        .churn-content { flex: 1; min-width: 0; }
+
+        .churn-issue {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .risk-badge {
+            background: rgba(255,75,110,0.14);
+            border: 1px solid rgba(255,75,110,0.32);
+            color: var(--red);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        .churn-quote {
+            font-style: italic;
+            color: var(--muted);
+            font-size: 0.875rem;
+            border-left: 2px solid rgba(255,75,110,0.28);
+            padding-left: 12px;
+            line-height: 1.55;
+        }
+
+        /* ─── Table Section ──────────────────────────────── */
+        .table-section { margin-bottom: 36px; }
+
+        .table-wrap {
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .table-head {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-head .section-title { color: var(--text); }
+
+        .scroll-x { overflow-x: auto; }
+
+        .feedback-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .feedback-table thead tr {
+            background: rgba(255,255,255,0.025);
+        }
+
+        .feedback-table th {
+            padding: 12px 16px;
+            text-align: left;
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .feedback-table tbody tr {
+            border-bottom: 1px solid rgba(255,255,255,0.028);
+            transition: background 0.15s ease;
+        }
+
+        .feedback-table tbody tr:nth-child(even) {
+            background: rgba(255,255,255,0.016);
+        }
+
+        .feedback-table tbody tr:hover {
+            background: rgba(108,99,255,0.07);
+        }
+
+        .feedback-table td {
+            padding: 14px 16px;
+            vertical-align: middle;
+        }
+
+        .td-user {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            color: #A89FFF;
+            white-space: nowrap;
+        }
+
+        .td-feedback {
+            color: var(--muted);
+            max-width: 280px;
+            line-height: 1.55;
+        }
+
+        .td-issue {
+            color: #CBD5E0;
+            max-width: 200px;
+            line-height: 1.4;
+        }
+
+        /* ─── Badges ─────────────────────────────────────── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+        }
+
+        .badge-positive { background: rgba(0,230,118,0.11);  color: var(--green);  border: 1px solid rgba(0,230,118,0.22); }
+        .badge-negative { background: rgba(255,75,110,0.11); color: var(--red);    border: 1px solid rgba(255,75,110,0.22); }
+        .badge-neutral  { background: rgba(255,184,0,0.11);  color: var(--amber);  border: 1px solid rgba(255,184,0,0.22); }
+        .badge-high     { background: rgba(255,75,110,0.11); color: var(--red);    border: 1px solid rgba(255,75,110,0.22); }
+        .badge-medium   { background: rgba(255,184,0,0.11);  color: var(--amber);  border: 1px solid rgba(255,184,0,0.22); }
+        .badge-low      { background: rgba(0,230,118,0.11);  color: var(--green);  border: 1px solid rgba(0,230,118,0.22); }
+        .badge-category { background: rgba(0,212,255,0.08);  color: var(--cyan);   border: 1px solid rgba(0,212,255,0.16); }
+
+        /* ─── Download Section ───────────────────────────── */
+        .download-section {
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .dl-info h3 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .dl-info p {
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 26px;
+            background: linear-gradient(135deg, var(--indigo) 0%, var(--cyan) 100%);
+            color: #fff;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 28px rgba(108,99,255,0.45), 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* ─── Responsive ─────────────────────────────────── */
+        @media (max-width: 900px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 560px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .topbar h1 { font-size: 1.6rem; }
+            .churn-card { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+        <h1>📊 Analysis Results</h1>
+        <a href="/" class="back-btn">← Back to Upload</a>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card stat-total">
+            <span class="stat-icon">📊</span>
+            <p class="stat-label">Total Feedback</p>
+            <p class="stat-value">{{ analytics.total_feedback }}</p>
+        </div>
+        <div class="stat-card stat-positive">
+            <span class="stat-icon">😊</span>
+            <p class="stat-label">Positive</p>
+            <p class="stat-value">{{ analytics.sentiments.Positive }}</p>
+        </div>
+        <div class="stat-card stat-negative">
+            <span class="stat-icon">😟</span>
+            <p class="stat-label">Negative</p>
+            <p class="stat-value">{{ analytics.sentiments.Negative }}</p>
+        </div>
+        <div class="stat-card stat-churn {% if analytics.churn_rate_percent > 30 %}pulse-danger{% endif %}">
+            <span class="stat-icon">⚠️</span>
+            <p class="stat-label">Churn Rate</p>
+            <p class="stat-value">{{ analytics.churn_rate_percent }}%</p>
+        </div>
+    </div>
+
+    <!-- High Churn Risk Users -->
+    {% if analytics.high_churn_users %}
+    <div class="churn-section">
+        <div class="churn-head">
+            <p class="section-title">🚨 High Churn Risk Users</p>
+        </div>
+        <div class="churn-body">
+            {% for user in analytics.high_churn_users %}
+            <div class="churn-card">
+                <div class="churn-uid">User {{ user.user_id }}</div>
+                <div class="churn-content">
+                    <div class="churn-issue">
+                        {{ user.key_issue }}
+                        <span class="risk-badge">High Risk</span>
+                    </div>
+                    <p class="churn-quote">"{{ user.feedback }}"</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- All Feedback Table -->
+    <div class="table-section">
+        <div class="table-wrap">
+            <div class="table-head">
+                <p class="section-title">📋 All Feedback</p>
+            </div>
+            <div class="scroll-x">
+                <table class="feedback-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Feedback</th>
+                            <th>Sentiment</th>
+                            <th>Churn Risk</th>
+                            <th>Category</th>
+                            <th>Key Issue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in results %}
+                        <tr>
+                            <td class="td-user">{{ r.user_id }}</td>
+                            <td class="td-feedback">{{ r.original_feedback }}</td>
+                            <td>
+                                <span class="badge
+                                    {%- if r.sentiment == 'Positive' %} badge-positive
+                                    {%- elif r.sentiment == 'Negative' %} badge-negative
+                                    {%- else %} badge-neutral
+                                    {%- endif %}">
+                                    {{ r.sentiment }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge
+                                    {%- if r.churn_risk == 'High' %} badge-high
+                                    {%- elif r.churn_risk == 'Medium' %} badge-medium
+                                    {%- else %} badge-low
+                                    {%- endif %}">
+                                    {{ r.churn_risk }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge badge-category">{{ r.category }}</span>
+                            </td>
+                            <td class="td-issue">{{ r.key_issue }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Report -->
+    <div class="download-section">
+        <div class="dl-info">
+            <h3>📥 Download Full Report</h3>
+            <p>Export the complete markdown intelligence report</p>
+        </div>
+        <button class="download-btn" onclick="downloadReport()">
+            ↓ Download Markdown
+        </button>
+    </div>
+
+</div>
+
+<script>
+    const reportContent = {{ report | tojson }};
+
+    function downloadReport() {
+        const blob = new Blob([reportContent], { type: 'text/markdown' });
+        const url  = URL.createObjectURL(blob);
+        const a    = document.createElement('a');
+        a.href     = url;
+        a.download = 'feedback_report.md';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+</script>
+</body>
+</html>

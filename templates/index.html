@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Feedback Intelligence</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:      #0A0F1E;
+            --card:    rgba(17, 25, 41, 0.75);
+            --border:  rgba(255, 255, 255, 0.06);
+            --indigo:  #6C63FF;
+            --cyan:    #00D4FF;
+            --green:   #00E676;
+            --red:     #FF4B6E;
+            --amber:   #FFB800;
+            --text:    #EEF2FF;
+            --muted:   #A0AEC0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated gradient mesh background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 55% at 15% 15%, rgba(108,99,255,0.14) 0%, transparent 60%),
+                radial-gradient(ellipse 65% 50% at 85% 85%, rgba(0,212,255,0.09) 0%, transparent 60%),
+                radial-gradient(ellipse 45% 40% at 55% 45%, rgba(108,99,255,0.06) 0%, transparent 65%);
+            animation: bgPulse 14s ease-in-out infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes bgPulse {
+            0%   { transform: scale(1);    opacity: 1; }
+            100% { transform: scale(1.08); opacity: 0.75; }
+        }
+
+        /* Floating orbs */
+        body::after {
+            content: '';
+            position: fixed;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+            top: -80px;
+            right: -80px;
+            animation: orb 20s ease-in-out infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes orb {
+            0%   { transform: translate(0, 0)    scale(1); }
+            100% { transform: translate(-40px, 40px) scale(1.15); }
+        }
+
+        /* ─── Layout ─────────────────────────────────────── */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 510px;
+            padding: 24px;
+        }
+
+        /* ─── Header ─────────────────────────────────────── */
+        .header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .header h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.7rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--indigo) 0%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: var(--muted);
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* ─── Glass Card ─────────────────────────────────── */
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 36px;
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.45),
+                0 0 0 1px rgba(108,99,255,0.07),
+                inset 0 1px 0 rgba(255,255,255,0.06);
+        }
+
+        /* ─── Drop Zone ──────────────────────────────────── */
+        .drop-zone {
+            border: 2px dashed rgba(108,99,255,0.35);
+            border-radius: 14px;
+            padding: 46px 24px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+            background: rgba(108,99,255,0.03);
+        }
+
+        .drop-zone:hover,
+        .drop-zone.drag-over {
+            border-color: var(--indigo);
+            background: rgba(108,99,255,0.07);
+            box-shadow:
+                0 0 0 4px rgba(108,99,255,0.07),
+                0 0 30px rgba(108,99,255,0.12),
+                inset 0 0 20px rgba(108,99,255,0.04);
+        }
+
+        .drop-zone-icon {
+            font-size: 2.6rem;
+            margin-bottom: 14px;
+            display: block;
+            filter: drop-shadow(0 0 12px rgba(108,99,255,0.4));
+        }
+
+        .drop-zone-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--indigo);
+            margin-bottom: 6px;
+        }
+
+        .drop-zone-sub {
+            color: var(--muted);
+            font-size: 0.83rem;
+        }
+
+        input[type="file"] { display: none; }
+
+        /* ─── File name display ───────────────────────────── */
+        .file-name {
+            text-align: center;
+            font-size: 0.85rem;
+            margin-top: 14px;
+            min-height: 22px;
+            color: transparent;
+            transition: color 0.2s;
+        }
+
+        .file-name.has-file {
+            color: var(--cyan);
+        }
+
+        /* ─── Analyze Button ─────────────────────────────── */
+        .analyze-btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 15px 24px;
+            background: linear-gradient(135deg, var(--indigo) 0%, var(--cyan) 100%);
+            color: #fff;
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+        }
+
+        .analyze-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .analyze-btn:hover:not(:disabled)::after { opacity: 1; }
+
+        .analyze-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(108,99,255,0.55), 0 10px 24px rgba(0,0,0,0.3);
+        }
+
+        .analyze-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .analyze-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* ─── Error ───────────────────────────────────────── */
+        .error-msg {
+            display: none;
+            margin-top: 16px;
+            color: var(--red);
+            text-align: center;
+            font-size: 0.875rem;
+            padding: 10px 16px;
+            background: rgba(255,75,110,0.07);
+            border: 1px solid rgba(255,75,110,0.2);
+            border-radius: 10px;
+        }
+
+        /* ─── Loading Overlay ────────────────────────────── */
+        #loading-overlay {
+            display: none;          /* hidden by default — only shown on submit */
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 15, 30, 0.93);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 200;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        #loading-overlay.active {
+            display: flex;
+        }
+
+        .spinner-ring {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            border: 3px solid rgba(108,99,255,0.12);
+            border-top-color: var(--indigo);
+            border-right-color: var(--cyan);
+            animation: spin 0.85s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--indigo), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .loading-sub {
+            color: var(--muted);
+            font-size: 0.875rem;
+            margin-top: -14px;
+        }
+
+        .loading-dots span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--indigo);
+            margin: 0 3px;
+            animation: dotBounce 1.4s ease-in-out infinite;
+        }
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dotBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40%            { transform: scale(1);   opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Overlay — display:none until submit -->
+    <div id="loading-overlay">
+        <div class="spinner-ring"></div>
+        <p class="loading-title">Analyzing with Claude AI</p>
+        <p class="loading-sub">This may take a moment</p>
+        <div class="loading-dots">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Feedback Intelligence</h1>
+            <p>Upload your customer feedback CSV<br>and let AI do the rest.</p>
+        </div>
+
+        <div class="card">
+            <div class="drop-zone" id="drop-zone">
+                <span class="drop-zone-icon">📁</span>
+                <p class="drop-zone-title">Drop your CSV here</p>
+                <p class="drop-zone-sub">or click to browse files</p>
+                <input type="file" id="csv-input" accept=".csv">
+            </div>
+
+            <p class="file-name" id="file-name"></p>
+
+            <button class="analyze-btn" id="analyze-btn" disabled>
+                🚀 Analyze Feedback
+            </button>
+
+            <div class="error-msg" id="error-msg"></div>
+        </div>
+    </div>
+
+    <script>
+        const dropZone    = document.getElementById('drop-zone');
+        const csvInput    = document.getElementById('csv-input');
+        const fileNameEl  = document.getElementById('file-name');
+        const analyzeBtn  = document.getElementById('analyze-btn');
+        const loadingOverlay = document.getElementById('loading-overlay');
+        const errorMsg    = document.getElementById('error-msg');
+
+        let selectedFile = null;
+
+        function setFile(file) {
+            if (!file) return;
+            selectedFile = file;
+            fileNameEl.textContent = `✓ ${file.name}`;
+            fileNameEl.classList.add('has-file');
+            analyzeBtn.disabled = false;
+        }
+
+        dropZone.addEventListener('click', () => csvInput.click());
+
+        csvInput.addEventListener('change', (e) => setFile(e.target.files[0]));
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            setFile(e.dataTransfer.files[0]);
+        });
+
+        analyzeBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            analyzeBtn.disabled = true;
+            errorMsg.style.display = 'none';
+            loadingOverlay.classList.add('active');   // show overlay only now
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+
+            try {
+                const response = await fetch('/analyze', { method: 'POST', body: formData });
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    window.location.href = '/results';
+                } else {
+                    throw new Error(data.detail || 'Analysis failed');
+                }
+            } catch (err) {
+                errorMsg.textContent = '❌ Something went wrong. Check your API key and CSV format.';
+                errorMsg.style.display = 'block';
+                analyzeBtn.disabled = false;
+                loadingOverlay.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
